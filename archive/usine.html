@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace usine — Supervision privée</title>
+<meta name="description" content="Espace privé de supervision d'une usine : machines, production, maintenance et alertes.">
+<link rel="stylesheet" href="assets/usine.css?v=9">
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="ti"><span class="i">🔒</span> <b>Espace privé usine</b></span>
+    <span class="ti hide-sm"><span class="i">🏭</span> Usine Nord — Bizerte</span>
+    <span class="spacer"></span>
+    <a class="ti" href="index.html"><span class="i">←</span> Retour au site</a>
+  </div>
+</div>
+
+<!-- ================= HEADER / NAV ================= -->
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="logo">🏭</span> Usine <span style="color:var(--red)">control</span></a>
+    <button class="burger" aria-label="Menu">☰</button>
+    <nav class="nav">
+      <a href="#accueil" data-sec="accueil" class="active">Accueil</a>
+      <a href="#machines" data-sec="machines">Machines</a>
+      <a href="#production" data-sec="production">Production</a>
+      <a href="#maintenance" data-sec="maintenance">Maintenance</a>
+      <a href="#alertes" data-sec="alertes">Alertes</a>
+      <a href="#equipe" data-sec="equipe">Équipe</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO CARROUSEL ================= -->
+<section class="hero" id="accueil">
+  <div class="slide on">
+    <div class="bgfx fx1"></div><div class="veil"></div>
+    <div class="inner">
+      <span class="kick">Supervision temps réel</span>
+      <h1>Des alertes instantanées</h1>
+      <p>Soyez prévenu dès qu'un seuil est dépassé — avant l'incident, pas après.</p>
+      <a href="#alertes" class="btn btn-red">Voir les alertes</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bgfx fx2"></div><div class="veil"></div>
+    <div class="inner">
+      <span class="kick">État des machines</span>
+      <h1>Vos machines sous contrôle</h1>
+      <p>Chaque équipement suivi en direct : cadence, température, disponibilité.</p>
+      <a href="#machines" class="btn btn-red">Voir les machines</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bgfx fx3"></div><div class="veil"></div>
+    <div class="inner">
+      <span class="kick">Maintenance maîtrisée</span>
+      <h1>Moins d'arrêts, plus de production</h1>
+      <p>De la détection à la réparation, gardez la maîtrise de vos interventions.</p>
+      <a href="#maintenance" class="btn btn-red">La maintenance</a>
+    </div>
+  </div>
+  <button class="hero-arrow prev" aria-label="Précédent">‹</button>
+  <button class="hero-arrow next" aria-label="Suivant">›</button>
+  <div class="hero-dots">
+    <button class="on" aria-label="Slide 1"></button>
+    <button aria-label="Slide 2"></button>
+    <button aria-label="Slide 3"></button>
+  </div>
+</section>
+
+<!-- ================= INTRO / FEATURES ================= -->
+<section class="block">
+  <div class="container">
+    <div class="head">
+      <div class="kick">Votre usine</div>
+      <h2>Une supervision simple de votre usine</h2>
+      <p>Tout ce qui compte sur un seul écran : l'état de vos machines, votre production et vos alertes, en temps réel. Ces données restent privées à votre usine.</p>
+    </div>
+    <div class="grid-3">
+      <div class="fcard"><div class="ic">📟</div><h3>Suivi temps réel</h3><p>Visualisez l'état de chaque machine et l'avancement de la production, en direct.</p></div>
+      <div class="fcard"><div class="ic">🔔</div><h3>Alertes intelligentes</h3><p>Un seuil dépassé ? Vous êtes notifié immédiatement, avant que l'incident n'arrive.</p></div>
+      <div class="fcard"><div class="ic">🛠️</div><h3>Maintenance guidée</h3><p>De la détection du défaut à la clôture de l'intervention, chaque étape est tracée.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MACHINES ================= -->
+<section class="block alt" id="machines">
+  <div class="container">
+    <div class="head">
+      <div class="kick">Parc machines</div>
+      <h2>État des machines</h2>
+      <p>Chaque équipement de vos lignes, avec son état et ses indicateurs clés.</p>
+    </div>
+    <div class="mgrid">
+      <div class="mcard"><div class="cap ok"></div><div class="body">
+        <div class="row"><h3>Presse hydraulique A2</h3><span class="line">Ligne 1</span></div>
+        <span class="state ok">● En service</span>
+        <div class="kpis"><div><b>142 t</b>Pression</div><div><b>98%</b>Disponibilité</div><div><b>52°C</b>Palier</div></div>
+      </div></div>
+      <div class="mcard"><div class="cap warn"></div><div class="body">
+        <div class="row"><h3>Convoyeur principal</h3><span class="line">Ligne 1</span></div>
+        <span class="state warn">▲ À surveiller</span>
+        <div class="kpis"><div><b>1.8g</b>Vibration</div><div><b>91%</b>Disponibilité</div><div><b>0.9 m/s</b>Vitesse</div></div>
+      </div></div>
+      <div class="mcard"><div class="cap ok"></div><div class="body">
+        <div class="row"><h3>Four de traitement</h3><span class="line">Ligne 2</span></div>
+        <span class="state ok">● En service</span>
+        <div class="kpis"><div><b>780°C</b>Température</div><div><b>99%</b>Disponibilité</div><div><b>Stable</b>Régulation</div></div>
+      </div></div>
+      <div class="mcard"><div class="cap danger"></div><div class="body">
+        <div class="row"><h3>Robot de soudure R7</h3><span class="line">Ligne 2</span></div>
+        <span class="state danger">■ En panne</span>
+        <div class="kpis"><div><b>Axe 3</b>Défaut</div><div><b>0%</b>Disponibilité</div><div><b>Arrêt</b>Cycle</div></div>
+      </div></div>
+      <div class="mcard"><div class="cap ok"></div><div class="body">
+        <div class="row"><h3>Découpe laser L1</h3><span class="line">Ligne 3</span></div>
+        <span class="state ok">● En service</span>
+        <div class="kpis"><div><b>420</b>Pièces/h</div><div><b>97%</b>Disponibilité</div><div><b>Nominal</b>Puissance</div></div>
+      </div></div>
+      <div class="mcard"><div class="cap ok"></div><div class="body">
+        <div class="row"><h3>Palettiseur P4</h3><span class="line">Ligne 3</span></div>
+        <span class="state ok">● En service</span>
+        <div class="kpis"><div><b>36/min</b>Cadence</div><div><b>96%</b>Disponibilité</div><div><b>OK</b>Bras</div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTION (stats) ================= -->
+<section class="block stats" id="production">
+  <div class="container">
+    <div class="head" style="margin-bottom:44px">
+      <div class="kick" style="color:#fff">Production du jour</div>
+      <h2 style="color:#fff">Vos chiffres en direct</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><b>12 480</b><span>Pièces produites</span></div>
+      <div class="stat"><b>96<span class="u">%</span></b><span>Taux de disponibilité</span></div>
+      <div class="stat"><b>3</b><span>Lignes actives</span></div>
+      <div class="stat"><b>1<span class="u">.2%</span></b><span>Taux de rebut</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAINTENANCE ================= -->
+<section class="block" id="maintenance">
+  <div class="container">
+    <div class="head">
+      <div class="kick">Interventions</div>
+      <h2>Une maintenance maîtrisée</h2>
+      <p>De la détection à la clôture, votre équipe garde la main. Une demande peut être transmise à votre prestataire de maintenance quand c'est nécessaire.</p>
+    </div>
+    <div class="grid-4">
+      <div class="fcard"><div class="ic">🔍</div><h3>Détecter</h3><p>L'alerte remonte automatiquement dès qu'un seuil est franchi.</p></div>
+      <div class="fcard"><div class="ic">🧰</div><h3>Diagnostiquer</h3><p>L'équipe de maintenance interne qualifie le défaut et sa priorité.</p></div>
+      <div class="fcard"><div class="ic">📤</div><h3>Transmettre</h3><p>Réparation en interne, ou demande envoyée au prestataire externe.</p></div>
+      <div class="fcard"><div class="ic">✅</div><h3>Clôturer</h3><p>L'intervention est tracée et archivée dans l'historique.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a href="app.html" class="btn btn-dark">Envoyer une demande d'intervention →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALERTES ================= -->
+<section class="block alt" id="alertes">
+  <div class="container">
+    <div class="head">
+      <div class="kick">Notifications</div>
+      <h2>Dernières alertes</h2>
+      <p>Chaque dépassement de seuil est signalé instantanément, avec son niveau de gravité.</p>
+    </div>
+    <div class="alist">
+      <div class="arow"><span class="ai">🛑</span><div><div class="t">Robot de soudure R7 — Arrêt</div><div class="d">Défaut axe 3 · Ligne 2</div></div><span class="when">Il y a 6 min</span></div>
+      <div class="arow warn"><span class="ai">⚠️</span><div><div class="t">Convoyeur principal — Vibration élevée</div><div class="d">1.8 g détecté · seuil 1.5 g</div></div><span class="when">Il y a 23 min</span></div>
+      <div class="arow info"><span class="ai">ℹ️</span><div><div class="t">Four de traitement — Maintenance préventive</div><div class="d">Contrôle planifié dans 48 h</div></div><span class="when">Il y a 2 h</span></div>
+      <div class="arow warn"><span class="ai">⚠️</span><div><div class="t">Presse A2 — Température palier</div><div class="d">52°C · approche du seuil 55°C</div></div><span class="when">Il y a 3 h</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉQUIPE ================= -->
+<section class="block" id="equipe">
+  <div class="container">
+    <div class="head">
+      <div class="kick">Maintenance locale</div>
+      <h2>Notre équipe</h2>
+      <p>Une équipe interne dédiée à la disponibilité de vos lignes.</p>
+    </div>
+    <div class="team">
+      <div class="member"><div class="ph">SK</div><h3>Sami K.</h3><div class="role">Resp. maintenance</div><p>Pilote les interventions et la relation prestataires.</p></div>
+      <div class="member"><div class="ph">LB</div><h3>Leïla B.</h3><div class="role">Superviseuse production</div><p>Suit les cadences et la qualité en continu.</p></div>
+      <div class="member"><div class="ph">MT</div><h3>Mehdi T.</h3><div class="role">Technicien</div><p>Diagnostic et réparation sur les lignes 1 et 2.</p></div>
+      <div class="member"><div class="ph">RH</div><h3>Rania H.</h3><div class="role">Technicienne</div><p>Maintenance préventive et instrumentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800">
+          <span style="width:38px;height:38px;border-radius:10px;background:var(--dark-3);display:grid;place-items:center">🏭</span>
+          Usine control
+        </div>
+        <p>Espace privé de supervision de votre usine. Ces données ne sont pas partagées avec le prestataire, sauf via une demande d'intervention.</p>
+      </div>
+      <div><h4>Supervision</h4><ul>
+        <li><a href="#machines">Machines</a></li><li><a href="#production">Production</a></li>
+        <li><a href="#maintenance">Maintenance</a></li><li><a href="#alertes">Alertes</a></li>
+      </ul></div>
+      <div><h4>Liens</h4><ul>
+        <li><a href="app.html">Demande d'intervention</a></li><li><a href="#equipe">Équipe</a></li>
+        <li><a href="index.html">Site du prestataire</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li>📞 +216 00 000 000</li><li>✉️ contact@usinecontrol.com</li>
+        <li>🕒 Supervision 24h/24</li>
+      </ul></div>
+    </div>
+    <div class="copy">
+      <span>© 2026 — Espace privé usine · Prototype</span>
+      <span>Données privées à l'usine</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/usine.js"></script>
+</body>
+</html>

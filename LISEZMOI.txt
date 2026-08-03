@@ -1,0 +1,52 @@
+PLATEFORME OBD MAINTENANCE
+==========================
+
+DEMARRER
+--------
+Double-cliquez sur  DEMARRER.bat
+Le navigateur s'ouvre sur  http://localhost:8080
+(Laissez la fenetre noire ouverte : c'est le serveur. Fermez-la pour arreter.)
+
+Si Node.js n'est pas installe, telechargez-le sur  https://nodejs.org  (version LTS).
+
+
+ORGANISATION DES DOSSIERS
+-------------------------
+Plateforme\
+  DEMARRER.bat .............. lance la plateforme
+  LISEZMOI.txt .............. ce fichier
+  CLAUDE.md ................. notes techniques
+
+  public\ ................... le site (ce que voit le navigateur)
+    *.html .................. les pages
+    assets\css\ ............. styles
+    assets\js\ ............. scripts
+    assets\img\ ............ photos de fond
+    assets\logos\ ......... logos des marques
+
+  serveur\
+    server.js ............... le programme serveur
+    donnees\ ................ VOS DONNEES (a sauvegarder !)
+      db.json ............... interventions, devis, factures, rendez-vous...
+      users.json ............ comptes + mots de passe (chiffres)
+      rapports\ ............. fichiers de rapports importes
+
+  archive\ .................. anciennes versions, non utilisees
+
+
+COMPTES DE DEPART
+-----------------
+Responsable   sami@obdtunisia.com    / sami123
+Administrateur admin@obdtunisia.com  / admin123
+Technicien    mehdi@obdtunisia.com   / mehdi123
+Client        nord@client.com        / client123
+
+(De nouveaux comptes se creent depuis le tableau de bord du responsable.)
+
+
+SAUVEGARDE
+----------
+Pour sauvegarder toute la plateforme : copiez le dossier  serveur\donnees\
+C'est la seule chose qui change avec l'usage.
+
+Pour repartir a zero : supprimez  serveur\donnees\db.json  (les comptes restent).

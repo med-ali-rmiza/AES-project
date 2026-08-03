@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaintLink — Application</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=9">
+</head>
+<body>
+
+<!-- ================= BARRE D'APPLICATION ================= -->
+<header class="app-bar">
+  <div class="container app-bar-inner">
+    <a class="brand" href="index.html"><span class="logo">◆</span> MaintLink</a>
+    <div class="seg" role="tablist" aria-label="Vue">
+      <button data-view="combined" class="active">Vue combinée</button>
+      <button data-view="usine">Usine</button>
+      <button data-view="central">Société</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" id="seed">＋ Simuler une alerte</button>
+    <button class="btn btn-ghost btn-sm" id="reset">↺ Réinitialiser</button>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+
+  <!-- ===== USINE ===== -->
+  <section class="panel usine">
+    <div class="panel-head"><h2>Interface locale usine</h2><span class="who">Équipe interne · privé</span></div>
+    <div class="panel-note">Suivi production, état machines et alertes. Ces données <b>ne quittent jamais l'usine</b>.</div>
+
+    <div class="section-title">État des machines &amp; production</div>
+    <div id="machines"></div>
+    <div class="lock">🔒 Production &amp; données machines — visibles uniquement ici. La plateforme centrale n'y a pas accès.</div>
+
+    <div class="section-title">Demandes envoyées &amp; suivi</div>
+    <div id="usine-requests"></div>
+  </section>
+
+  <!-- ===== PONT ===== -->
+  <div class="bridge">
+    <div class="arrow">→</div>
+    <div class="label">Seule la demande<br>d'intervention passe</div>
+    <div class="flow" id="flow">🛠️</div>
+  </div>
+
+  <!-- ===== CENTRALE ===== -->
+  <section class="panel central">
+    <div class="panel-head"><h2>Plateforme centrale</h2><span class="who">Votre société</span></div>
+    <div class="panel-note">Historique, planning et demandes reçues. <b>Aucun accès</b> aux données de production.</div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="recues">Demandes reçues <span class="count" id="c-recues">0</span></button>
+      <button class="tab" data-tab="planning">Planning</button>
+      <button class="tab" data-tab="historique">Historique</button>
+    </div>
+    <div id="central-body"></div>
+  </section>
+</div>
+
+<!-- ================= MODALE ================= -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Nouvelle demande d'intervention</h3>
+    <div class="hint">Envoyée à la plateforme centrale. Seules ces informations traversent le pont.</div>
+    <label>Machine concernée</label>
+    <input id="f-machine" readonly>
+    <label>Priorité</label>
+    <select id="f-priorite">
+      <option value="haute">Haute — arrêt / panne</option>
+      <option value="moyenne" selected>Moyenne — dégradé</option>
+      <option value="basse">Basse — préventif</option>
+    </select>
+    <label>Description du problème</label>
+    <textarea id="f-desc" placeholder="Décrivez le symptôme observé…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel">Annuler</button>
+      <button class="btn btn-usine" id="send">Envoyer la demande →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — OBD Maintenance</title>
+<meta name="description" content="Contactez OBD Maintenance : localisation, téléphone, email et formulaire de contact.">
+<link rel="stylesheet" href="assets/css/usine.css?v=87">
+<link rel="stylesheet" href="assets/css/site.css?v=87">
+</head>
+<body data-page="contact">
+
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Localisation &amp; contact</h1>
+    <p>Une question, un devis, une urgence ? Écrivez-nous ou passez nous voir.</p>
+    <div class="crumb"><a href="index.html">Accueil</a><span class="sep">›</span><b>Contact</b></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- carte Google Maps (interactive quand vous êtes en ligne) -->
+      <div class="map">
+        <iframe
+          title="Localisation OBD Maintenance"
+          src="https://maps.google.com/maps?q=Zone%20Industrielle%20Tunis%20Tunisie&z=13&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          style="border:0;width:100%;height:100%"></iframe>
+        <div class="card">
+          <b>OBD Maintenance</b><span>Zone Industrielle, Tunis — Tunisie</span>
+          <a class="map-link" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Zone%20Industrielle%20Tunis%20Tunisie">
+            ➤ Itinéraire sur Google Maps</a>
+        </div>
+      </div>
+      <!-- formulaire + coordonnées -->
+      <div class="cbox">
+        <h3>Contactez-nous</h3>
+        <div class="sub">Nous répondons sous 24 h ouvrées.</div>
+        <form id="contact-form">
+          <div class="field"><label>Objet de votre demande</label>
+            <select name="type">
+              <option value="devis">Demande de devis</option>
+              <option value="intervention">Demande d'intervention</option>
+              <option value="info">Demande d'information</option>
+            </select>
+          </div>
+          <div class="field"><label>Nom &amp; société</label><input name="nom" required placeholder="Votre nom / société"></div>
+          <div class="field"><label>Email ou téléphone</label><input name="contact" required placeholder="Pour vous recontacter"></div>
+          <div class="field"><label>Votre message</label><textarea name="message" required placeholder="Décrivez votre besoin, la machine concernée…"></textarea></div>
+          <button class="btn btn-red" type="submit" style="width:100%;justify-content:center">Envoyer la demande</button>
+          <div id="form-ok" class="form-ok" hidden>✅ Merci ! Votre demande a bien été enregistrée. Notre équipe vous recontacte sous 24 h ouvrées.</div>
+        </form>
+        <div class="cinfo" style="margin-top:20px">
+          <a href="tel:+21600000000"><span class="i">📞</span> +216 00 000 000</a>
+          <a href="mailto:info@obdtunisia.com"><span class="i">✉️</span> info@obdtunisia.com</a>
+          <span><span class="i">📍</span> Zone Industrielle, Tunis — Tunisie</span>
+          <span><span class="i">🕒</span> Lun–Sam · 8h–18h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/api.js?v=87"></script>
+<script src="assets/js/site.js?v=87"></script>
+</body>
+</html>

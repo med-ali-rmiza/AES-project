@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Espace entreprise</title>
+<style>
+  :root{--red:#e11d26;--red-d:#b8141b;--ink:#12151c;--muted:#6b7280;--line:#e6e8ee;--sans:"Segoe UI",-apple-system,Roboto,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;color:var(--ink)}
+  .side{position:relative;overflow:hidden;color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between;
+    background-color:#0b0c10;background-size:cover;background-position:center;background-repeat:no-repeat;
+    background-image:
+      linear-gradient(rgba(11,12,16,.72),rgba(25,28,37,.86)),
+      radial-gradient(700px 400px at 75% 15%,rgba(225,29,38,.32),transparent 60%),
+      url('assets/img/hero2.jpg')}
+  .side::before{content:"";position:absolute;inset:0;backdrop-filter:grayscale(1);pointer-events:none}
+  .side>*{position:relative;z-index:1}
+  .side .brand{display:inline-flex;align-items:center;gap:12px;font-size:22px;font-weight:800;
+    color:#fff;text-decoration:none;transition:opacity .15s;align-self:flex-start}
+  .side .brand:hover{opacity:.75}
+  .side .brand .logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:22px}
+  .side h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+  .side p{color:#c8ccd6;font-size:16px;max-width:400px}
+  .side ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+  .side li{display:flex;align-items:center;gap:12px;color:#e6e8ee;font-size:14.5px}
+  .side li .c{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;font-size:13px;font-weight:800}
+  .side .foot{font-size:13px;color:#7a808c}
+
+  .form-wrap{display:grid;place-items:center;padding:40px 24px}
+  .card{width:100%;max-width:380px}
+  .card h2{font-size:24px;font-weight:800;margin:0 0 4px}
+  .card .sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+  label{display:block;font-size:12.5px;font-weight:700;margin:14px 0 6px}
+  input,select{width:100%;font:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--red)}
+  .btn{width:100%;margin-top:22px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:none;border-radius:11px;
+    padding:14px;background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.03em;transition:background .15s}
+  .btn:hover{background:var(--red-d)}
+  .quick{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .quick .q-lab{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .quick .q-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .q{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px}
+  .q:hover{border-color:var(--red);color:var(--red)}
+  .demo{margin-top:16px;font-size:12px;color:var(--muted);background:#f7f8fc;border-radius:9px;padding:10px 12px}
+  .err{margin-top:14px;background:#fde3e4;color:#a3131a;border:1px solid #f5c2c5;border-radius:9px;padding:11px 13px;font-size:13.5px;font-weight:600}
+  .err[hidden]{display:none}
+  .ok-msg{margin-top:14px;background:#e7f7ec;color:#166534;border:1px solid #bfe6cc;border-radius:9px;padding:11px 13px;font-size:13.5px;font-weight:600}
+  .switch{margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center}
+  .switch a{color:var(--red);font-weight:700;cursor:pointer}
+  .card[hidden]{display:none}
+  @media(max-width:820px){body{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+  <aside class="side">
+    <a class="brand" href="index.html" title="Retour à l'accueil"><span class="logo">🛠️</span> OBD Maintenance</a>
+    <div>
+      <h1>Espace entreprise</h1>
+      <p>L'outil de travail de nos équipes de maintenance : interventions, tâches, factures, rendez-vous, planning et bilans.</p>
+      <ul>
+        <li><span class="c">✓</span> Suivi complet des interventions</li>
+        <li><span class="c">✓</span> Planning des techniciens &amp; rendez-vous</li>
+        <li><span class="c">✓</span> Facturation et bilan d'activité</li>
+      </ul>
+    </div>
+    <div class="foot">© 2026 OBD Maintenance — accès réservé</div>
+  </aside>
+
+  <main class="form-wrap">
+    <form class="card" id="login">
+      <h2>Connexion</h2>
+      <div class="sub">Connectez-vous à votre espace de travail.</div>
+
+      <label>Identifiant (email)</label>
+      <input id="email" type="email" value="sami@obdtunisia.com" required autocomplete="username">
+
+      <label>Mot de passe</label>
+      <input id="pass" type="password" placeholder="••••••••" value="sami123" required autocomplete="current-password">
+
+      <button class="btn" type="submit">Se connecter →</button>
+      <div id="err" class="err" hidden></div>
+
+      <div class="quick">
+        <div class="q-lab">Comptes de test :</div>
+        <div class="q-btns">
+          <button type="button" class="q" data-mail="sami@obdtunisia.com"  data-pwd="sami123">👤 Responsable</button>
+          <button type="button" class="q" data-mail="admin@obdtunisia.com" data-pwd="admin123">🛡️ Admin</button>
+          <button type="button" class="q" data-mail="mehdi@obdtunisia.com" data-pwd="mehdi123">🔧 Technicien</button>
+          <button type="button" class="q" data-mail="nord@client.com"      data-pwd="client123">🏭 Client — Usine Nord</button>
+          <button type="button" class="q" data-mail="sfax@client.com"      data-pwd="client123">🏭 Client — Sud Textile</button>
+        </div>
+      </div>
+      <div class="demo" id="etat">🔒 Mots de passe réellement vérifiés par le serveur. Le « Technicien » n'a pas accès aux factures ni au bilan ; le « Client » ne voit que les données de son usine.</div>
+      <div class="switch">Vous êtes une usine cliente ? <a id="to-register">Créer un compte</a></div>
+    </form>
+
+    <form class="card" id="register" hidden>
+      <h2>Créer un compte client</h2>
+      <div class="sub">Choisissez vous-même vos identifiants. Notre équipe suit ensuite votre compte.</div>
+
+      <label>Nom de votre usine / société</label>
+      <input id="r-nom" required placeholder="Ex. Ciment du Sud — Kairouan">
+
+      <label>Email de connexion</label>
+      <input id="r-email" type="email" required autocomplete="username" placeholder="vous@votre-usine.com">
+
+      <label>Mot de passe (4 caractères minimum)</label>
+      <input id="r-pass" type="password" required autocomplete="new-password" placeholder="••••••••">
+
+      <button class="btn" type="submit">Créer mon compte →</button>
+      <div id="r-err" class="err" hidden></div>
+      <div class="switch">Déjà un compte ? <a id="to-login">Se connecter</a></div>
+    </form>
+  </main>
+
+<script src="assets/js/api.js?v=87"></script>
+<script>
+  const err = document.getElementById('err');
+  function erreur(msg){ err.textContent = msg; err.hidden = false; }
+
+  // si le serveur n'est pas démarré, on prévient tout de suite
+  if(!API.enLigne){
+    document.getElementById('etat').innerHTML =
+      "⚠️ <b>Serveur non démarré.</b> Lancez <b>DEMARRER.bat</b> puis ouvrez <b>http://localhost:8080</b> " +
+      "pour que la connexion et le partage des données fonctionnent.";
+  }
+
+  async function connect(email, motdepasse){
+    err.hidden = true;
+    try{
+      const s = await API.login(email, motdepasse);
+      location.href = (s.role === 'client') ? 'client.html' : 'espace.html';
+    }catch(e){
+      erreur((e.data && e.data.erreur) || e.message || 'Connexion impossible.');
+    }
+  }
+
+  document.getElementById('login').addEventListener('submit', e=>{
+    e.preventDefault();
+    connect(document.getElementById('email').value.trim(), document.getElementById('pass').value);
+  });
+  document.querySelectorAll('[data-mail]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.getElementById('email').value = b.dataset.mail;
+      document.getElementById('pass').value  = b.dataset.pwd;
+      connect(b.dataset.mail, b.dataset.pwd);
+    });
+  });
+
+  // bascule connexion <-> inscription
+  const loginCard = document.getElementById('login');
+  const regCard   = document.getElementById('register');
+  document.getElementById('to-register').addEventListener('click', ()=>{ loginCard.hidden=true; regCard.hidden=false; });
+  document.getElementById('to-login').addEventListener('click',    ()=>{ regCard.hidden=true; loginCard.hidden=false; });
+
+  // inscription d'un client (identifiants choisis par le client), puis connexion automatique
+  const rErr = document.getElementById('r-err');
+  regCard.addEventListener('submit', async e=>{
+    e.preventDefault();
+    rErr.hidden = true;
+    const nom   = document.getElementById('r-nom').value.trim();
+    const email = document.getElementById('r-email').value.trim();
+    const mdp   = document.getElementById('r-pass').value;
+    try{
+      await API.inscription({ nom, email, motdepasse:mdp });
+      await API.login(email, mdp);          // on connecte directement le nouveau client
+      location.href = 'client.html';
+    }catch(err){
+      rErr.textContent = (err.data && err.data.erreur) || err.message || 'Inscription impossible.';
+      rErr.hidden = false;
+    }
+  });
+  if(!API.enLigne){ document.getElementById('to-register').addEventListener('click', ()=>{ rErr.textContent='Serveur non démarré.'; rErr.hidden=false; }); }
+</script>
+</body>
+</html>

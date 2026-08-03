@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace entreprise — OBD Maintenance</title>
+<link rel="stylesheet" href="assets/css/espace.css?v=87">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side">
+    <a class="brand" href="index.html" title="Retour à l'accueil"><span class="logo">🛠️</span> OBD <span style="color:var(--red)">&nbsp;Espace</span></a>
+    <nav>
+      <div class="grp">Pilotage</div>
+      <a class="item active" data-go="dashboard"><span class="ic">📊</span> Tableau de bord</a>
+      <a class="item" data-go="messages"><span class="ic">📩</span> Demandes <span class="badge" id="msg-badge">0</span></a>
+      <a class="item" data-go="devis"><span class="ic">📄</span> Devis <span class="badge" id="devis-badge">0</span></a>
+      <a class="item" data-go="interventions"><span class="ic">🧰</span> Interventions</a>
+      <a class="item" data-go="taches"><span class="ic">✔️</span> Tâches <span class="badge" id="task-badge">3</span></a>
+      <a class="item" data-go="factures"><span class="ic">🧾</span> Factures</a>
+      <div class="grp">Agenda</div>
+      <a class="item" data-go="rdv"><span class="ic">📅</span> Rendez-vous</a>
+      <a class="item" data-go="planning"><span class="ic">🗓️</span> Planning</a>
+      <div class="grp">Analyse</div>
+      <a class="item" data-go="bilan"><span class="ic">📈</span> Bilan</a>
+    </nav>
+    <div class="foot">
+      <div class="user"><span class="av" id="u-av">SK</span><div><div class="nm" id="u-name">—</div><div class="ro" id="u-role">—</div></div></div>
+      <a class="back" id="logout" href="#">⎋ Déconnexion</a>
+      <a class="back" href="index.html">← Retour au site</a>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENU ================= -->
+  <div>
+    <header class="top">
+      <button class="burger" id="burger">☰</button>
+      <button class="btn-back" id="back-dash" data-go="dashboard" hidden>← Tableau de bord</button>
+      <div><h1 id="pt">Tableau de bord</h1><div class="sub" id="ps">Vue d'ensemble de l'activité</div></div>
+      <span class="spacer"></span>
+      <div class="search">🔎 <input placeholder="Rechercher…"></div>
+      <div class="notif-wrap">
+        <button class="bell" id="mail" aria-label="Messages">✉️</button>
+        <div class="notif-panel" id="mail-panel" hidden>
+          <div class="np-head">Messages <span id="mail-count">—</span></div>
+          <div class="np-list" id="mail-list"></div>
+          <div class="np-foot"><a data-go="messages">Voir toutes les demandes</a></div>
+        </div>
+      </div>
+      <div class="notif-wrap">
+        <button class="bell" id="bell" aria-label="Notifications">🔔</button>
+        <div class="notif-panel" id="notif-panel" hidden>
+          <div class="np-head">Notifications <span id="np-count">—</span></div>
+          <div class="np-list" id="notif-list"></div>
+          <div class="np-foot"><a id="np-read">Tout marquer comme lu</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- ===== TABLEAU DE BORD ===== -->
+      <section class="view on" id="v-dashboard">
+        <div class="panel" id="panel-profil" hidden style="margin-bottom:20px">
+          <div class="ph"><h3>Mon profil</h3></div>
+          <div class="pb" id="profil-body"></div>
+        </div>
+        <div class="panel" id="panel-eff" style="margin-bottom:20px">
+          <div class="ph"><h3>Suivi de l'effectif</h3><span style="flex:1"></span>
+            <button class="btn primary" data-newuser="technicien">＋ Nouveau technicien</button></div>
+          <div class="pb"><div class="tech-cards" id="dash-eff"></div></div>
+        </div>
+        <div class="panel" id="panel-clients" style="margin-bottom:20px">
+          <div class="ph"><h3>Clients</h3><span style="flex:1"></span>
+            <button class="btn primary" data-newuser="client">＋ Nouveau client</button></div>
+          <div class="pb"><div class="tech-cards" id="dash-clients"></div></div>
+        </div>
+        <div class="cols">
+          <div class="panel" id="panel-dashint">
+            <div class="ph"><h3>Interventions récentes</h3><span class="more" data-go="interventions">Tout voir →</span></div>
+            <div class="pb"><table><thead><tr><th>Machine / Usine</th><th>Type</th><th>Technicien</th><th>Statut</th></tr></thead>
+              <tbody id="dash-int"></tbody></table></div>
+          </div>
+          <div class="panel" id="panel-dashrdv">
+            <div class="ph"><h3>Prochains rendez-vous</h3><span class="more" data-go="rdv">Agenda →</span></div>
+            <div class="pb" id="dash-rdv"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FICHE TECHNICIEN (ouverte depuis le tableau de bord) ===== -->
+      <section class="view" id="v-techfiche">
+        <button class="btn" data-go="dashboard" style="margin-bottom:18px">← Tableau de bord</button>
+        <div class="kpi-grid" id="tf-stats"></div>
+        <div class="card-block" style="margin-top:20px">
+          <div class="toolbar"><h3 style="margin:0">Ses interventions</h3></div>
+          <table><thead><tr><th>Date</th><th>Machine</th><th>Usine</th><th>Type</th><th>Statut</th></tr></thead>
+            <tbody id="tf-int"></tbody></table>
+        </div>
+        <div class="cols">
+          <div class="card-block">
+            <div class="toolbar"><h3 style="margin:0">Ses tâches</h3><span style="flex:1"></span>
+              <button class="btn primary" id="tf-affecter">＋ Affecter une tâche</button></div>
+            <table><thead><tr><th></th><th>Tâche</th><th>Priorité</th></tr></thead>
+              <tbody id="tf-tach"></tbody></table>
+          </div>
+          <div class="card-block">
+            <div class="toolbar"><h3 style="margin:0">Ses rendez-vous</h3></div>
+            <div id="tf-rdv"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FICHE CLIENT (ouverte depuis le tableau de bord) ===== -->
+      <section class="view" id="v-clientfiche">
+        <button class="btn" data-go="dashboard" style="margin-bottom:18px">← Tableau de bord</button>
+        <div class="kpi-grid" id="cf-stats"></div>
+        <div class="card-block" style="margin-top:20px">
+          <div class="toolbar"><h3 style="margin:0">Interventions</h3></div>
+          <table><thead><tr><th>Date</th><th>Machine</th><th>Type</th><th>Technicien</th><th>Statut</th></tr></thead>
+            <tbody id="cf-int"></tbody></table>
+        </div>
+        <div class="cols">
+          <div class="card-block">
+            <div class="toolbar"><h3 style="margin:0">Devis</h3></div>
+            <table><thead><tr><th>N°</th><th>Date</th><th>Objet</th><th>Montant</th><th>Statut</th></tr></thead>
+              <tbody id="cf-devis"></tbody></table>
+          </div>
+          <div class="card-block">
+            <div class="toolbar"><h3 style="margin:0">Factures</h3></div>
+            <table><thead><tr><th>N°</th><th>Date</th><th>Montant</th><th>Statut</th></tr></thead>
+              <tbody id="cf-fact"></tbody></table>
+          </div>
+        </div>
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Rendez-vous</h3></div>
+          <div id="cf-rdv"></div>
+        </div>
+      </section>
+
+      <!-- ===== DEMANDES REÇUES ===== -->
+      <section class="view" id="v-messages">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Demandes reçues du site</h3><span style="flex:1"></span></div>
+          <div id="msg-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== DEVIS ===== -->
+      <section class="view" id="v-devis">
+        <div class="kpi-grid" style="grid-template-columns:repeat(1,1fr);max-width:280px">
+          <div class="kpi c"><div class="ic">📄</div><b id="devis-total">—</b><span>Montant total des devis</span></div>
+        </div>
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Devis</h3><span style="flex:1"></span>
+            <button class="btn primary" data-new="devis">＋ Nouveau devis</button></div>
+          <table><thead><tr><th>N°</th><th>Client</th><th>Date</th><th>Objet</th><th>Montant</th><th>Statut</th><th class="act">Actions</th></tr></thead>
+            <tbody id="devis-body"></tbody></table>
+          <p style="color:var(--muted);font-size:13px;margin:14px 0 0">💡 Un devis <b>Accepté</b> peut être converti en facture avec le bouton 🧾.</p>
+        </div>
+      </section>
+
+      <!-- ===== INTERVENTIONS ===== -->
+      <section class="view" id="v-interventions">
+        <div class="card-block">
+          <div class="toolbar">
+            <h3 style="margin:0">Interventions</h3><span style="flex:1"></span>
+            <button class="btn primary" data-new="interventions">＋ Nouvelle intervention</button>
+          </div>
+          <p class="aide" id="int-aide" hidden>📎 Après votre intervention, cliquez sur <b>« Importer mon rapport »</b> pour joindre votre compte rendu (PDF, photo, Word… — 3 Mo max).</p>
+          <table><thead><tr><th>Date</th><th>Machine / Usine</th><th>Type</th><th>Technicien</th><th>Statut</th><th class="act">Actions</th></tr></thead>
+            <tbody id="int-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- ===== TÂCHES ===== -->
+      <section class="view" id="v-taches">
+        <div class="card-block">
+          <div class="toolbar">
+            <span class="chip on" data-tfilter="all">Toutes</span>
+            <span class="chip" data-tfilter="todo">À faire</span>
+            <span class="chip" data-tfilter="done">Terminées</span>
+            <span style="flex:1"></span>
+            <input id="task-input" class="task-input" placeholder="Nouvelle tâche…">
+            <button class="btn primary" id="task-add">＋ Ajouter</button>
+          </div>
+          <div id="taches-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== FACTURES ===== -->
+      <section class="view" id="v-factures">
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);max-width:520px">
+          <div class="kpi b"><div class="ic">💰</div><b id="fac-total">—</b><span>Total facturé (période)</span></div>
+          <div class="kpi d"><div class="ic">⏳</div><b id="fac-du">—</b><span>Montant en attente</span></div>
+        </div>
+        <div id="fac-afacturer"></div>
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Factures</h3><span style="flex:1"></span>
+            <button class="btn primary" data-new="factures">＋ Nouvelle facture</button></div>
+          <table><thead><tr><th>N°</th><th>Usine</th><th>Date</th><th>Montant</th><th>Réglé</th><th>Reste</th><th>Statut</th><th>Fichier</th><th class="act">Actions</th></tr></thead>
+            <tbody id="fac-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- ===== RENDEZ-VOUS ===== -->
+      <section class="view" id="v-rdv">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Rendez-vous à venir</h3><span style="flex:1"></span>
+            <button class="btn primary" data-new="rdv">＋ Planifier un RDV</button></div>
+          <div id="rdv-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== PLANNING ===== -->
+      <section class="view" id="v-planning">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Agenda des interventions</h3><span style="flex:1"></span>
+            <button class="btn primary" data-new="rdv">＋ Ajouter au planning</button></div>
+          <div id="plan-body"></div>
+        </div>
+      </section>
+
+      <!-- ===== BILAN ===== -->
+      <section class="view" id="v-bilan">
+        <div class="bilan-grid">
+          <div class="card-block"><h3>Interventions par mois</h3><div class="sub">6 derniers mois</div>
+            <div class="bars" id="bilan-bars"></div></div>
+          <div class="card-block"><h3>Répartition par type</h3><div class="sub">Sur les données actuelles</div>
+            <div class="legend" id="bilan-type"></div></div>
+        </div>
+        <div class="kpi-grid" style="margin-top:20px">
+          <div class="kpi a"><div class="ic">🧰</div><b id="b-int">0</b><span>Interventions enregistrées</span></div>
+          <div class="kpi b"><div class="ic">✅</div><b id="b-res">—</b><span>Taux de résolution</span></div>
+          <div class="kpi c"><div class="ic">🏭</div><b id="b-usines">0</b><span>Usines suivies</span></div>
+          <div class="kpi d"><div class="ic">📄</div><b id="b-devis">0</b><span>Devis acceptés</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ================= MODALE CRUD ================= -->
+<input type="file" id="file-rapport" hidden accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.txt">
+<input type="file" id="file-facture" hidden accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx">
+<div class="modal-overlay" id="modal" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3 id="modal-title">Formulaire</h3><button class="modal-x" id="modal-close" type="button">✕</button></div>
+    <form id="modal-form">
+      <div id="modal-fields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-del" hidden>Supprimer</button>
+        <button type="button" class="btn" id="modal-action" hidden></button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn" id="modal-cancel">Fermer</button>
+        <button type="submit" class="btn primary" id="modal-save">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/api.js?v=87"></script>
+<script src="assets/js/espace.js?v=87"></script>
+</body>
+</html>

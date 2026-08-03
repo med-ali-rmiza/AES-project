@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace client — OBD Maintenance</title>
+<link rel="stylesheet" href="assets/css/espace.css?v=87">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side">
+    <a class="brand" href="index.html" title="Retour à l'accueil"><span class="logo">🏭</span> Espace <span style="color:var(--red)">&nbsp;client</span></a>
+    <nav>
+      <div class="grp">Mon suivi</div>
+      <a class="item active" data-go="resume"><span class="ic">🏠</span> Mon espace</a>
+      <a class="item" data-go="demandes"><span class="ic">📩</span> Faire une demande</a>
+      <a class="item" data-go="interventions"><span class="ic">🧰</span> Mes interventions</a>
+      <a class="item" data-go="devis"><span class="ic">📄</span> Mes devis</a>
+      <a class="item" data-go="factures"><span class="ic">🧾</span> Mes factures</a>
+      <a class="item" data-go="rdv"><span class="ic">📅</span> Mes rendez-vous</a>
+    </nav>
+    <div class="foot">
+      <div class="user"><span class="av" id="u-av">CL</span><div><div class="nm" id="u-name">—</div><div class="ro" id="u-role">Client</div></div></div>
+      <a class="back" id="logout" href="#">⎋ Déconnexion</a>
+      <a class="back" href="index.html">← Retour au site</a>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENU ================= -->
+  <div>
+    <header class="top">
+      <button class="burger" id="burger">☰</button>
+      <button class="btn-back" id="back-home" data-go="resume" hidden>← Mon espace</button>
+      <div><h1 id="pt">Mon espace</h1><div class="sub" id="ps">Vue d'ensemble de vos interventions</div></div>
+      <span class="spacer"></span>
+      <div class="search" style="font-weight:700">🏭 <span id="usine-nom">—</span></div>
+    </header>
+
+    <main class="main">
+
+      <!-- ===== RÉSUMÉ ===== -->
+      <section class="view on" id="v-resume">
+        <div class="card-block qa-block">
+          <h3>Que souhaitez-vous demander ?</h3>
+          <div class="sub">Un clic suffit — votre demande part directement à notre équipe.</div>
+          <div class="quick-actions">
+            <button class="qa qa-red"  data-demande="intervention"><span class="qa-ic">🔧</span><b>Demander une intervention</b><span>Panne, dépannage, réparation</span></button>
+            <button class="qa qa-blue" data-demande="devis"><span class="qa-ic">📄</span><b>Demander un devis</b><span>Chiffrage d'une prestation</span></button>
+            <button class="qa qa-green" data-demande="facture"><span class="qa-ic">🧾</span><b>Demander une facture</b><span>Copie, duplicata, question</span></button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi a clickable" data-go="interventions"><div class="ic">🧰</div><b id="kpi-int">0</b><span>Interventions au total</span></div>
+          <div class="kpi b clickable" data-go="interventions"><div class="ic">✅</div><b id="kpi-done">0</b><span>Interventions terminées</span></div>
+          <div class="kpi d clickable" data-go="factures"><div class="ic">⏳</div><b id="kpi-du">0 DT</b><span>Reste à régler</span></div>
+          <div class="kpi c clickable" data-go="rdv"><div class="ic">📅</div><b id="kpi-rdv">—</b><span>Prochain rendez-vous</span></div>
+        </div>
+        <div class="cols">
+          <div class="panel">
+            <div class="ph"><h3>Dernières interventions</h3><span class="more" data-go="interventions">Tout voir →</span></div>
+            <div class="pb"><table><thead><tr><th>Date</th><th>Machine</th><th>Type</th><th>Statut</th></tr></thead>
+              <tbody id="res-int"></tbody></table></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><h3>Prochains rendez-vous</h3><span class="more" data-go="rdv">Tout voir →</span></div>
+            <div class="pb" id="res-rdv"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAIRE UNE DEMANDE ===== -->
+      <section class="view" id="v-demandes">
+        <div class="cols">
+          <div class="card-block">
+            <h3>Nouvelle demande</h3>
+            <div class="sub">Elle est transmise immédiatement à notre équipe.</div>
+            <form id="dem-form">
+              <label class="lab">Type de demande</label>
+              <select name="type" class="fld">
+                <option value="intervention">🔧 Demande d'intervention</option>
+                <option value="devis">📄 Demande de devis</option>
+                <option value="facture">🧾 Demande de facture</option>
+              </select>
+
+              <label class="lab">Machine / équipement concerné</label>
+              <input name="machine" class="fld" placeholder="Ex. Presse hydraulique A2 (optionnel)">
+
+              <label class="lab">Priorité</label>
+              <select name="priorite" class="fld">
+                <option value="haute">Haute — production à l'arrêt</option>
+                <option value="moyenne" selected>Moyenne — fonctionnement dégradé</option>
+                <option value="basse">Basse — préventif / information</option>
+              </select>
+
+              <label class="lab">Votre message</label>
+              <textarea name="message" class="fld" required placeholder="Décrivez le problème ou votre besoin…"></textarea>
+
+              <button class="btn primary" type="submit" style="width:100%;justify-content:center;margin-top:16px">Envoyer la demande</button>
+              <div id="dem-ok" class="form-ok" hidden>✅ Demande envoyée ! Notre équipe la traite au plus vite.</div>
+            </form>
+          </div>
+          <div class="card-block">
+            <h3>Mes demandes envoyées</h3>
+            <div class="sub">Suivi de vos demandes précédentes.</div>
+            <div id="dem-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== INTERVENTIONS ===== -->
+      <section class="view" id="v-interventions">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Historique complet</h3></div>
+          <table><thead><tr><th>Date</th><th>Machine</th><th>Type</th><th>Technicien</th><th>Statut</th></tr></thead>
+            <tbody id="int-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- ===== DEVIS ===== -->
+      <section class="view" id="v-devis">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Mes devis</h3></div>
+          <table><thead><tr><th>N°</th><th>Date</th><th>Objet</th><th>Montant</th><th>Statut</th></tr></thead>
+            <tbody id="devis-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- ===== FACTURES ===== -->
+      <section class="view" id="v-factures">
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);max-width:520px">
+          <div class="kpi b"><div class="ic">💰</div><b id="fac-total">—</b><span>Total facturé</span></div>
+          <div class="kpi d"><div class="ic">⏳</div><b id="fac-du">—</b><span>Reste à régler</span></div>
+        </div>
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Mes factures</h3></div>
+          <table><thead><tr><th>N°</th><th>Date</th><th>Montant</th><th>Reste à payer</th><th>Statut</th></tr></thead>
+            <tbody id="fac-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- ===== RENDEZ-VOUS ===== -->
+      <section class="view" id="v-rdv">
+        <div class="card-block">
+          <div class="toolbar"><h3 style="margin:0">Rendez-vous planifiés</h3></div>
+          <div id="rdv-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/api.js?v=87"></script>
+<script src="assets/js/client.js?v=87"></script>
+</body>
+</html>

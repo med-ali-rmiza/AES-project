@@ -1,0 +1,242 @@
+{
+  "interventions": [
+    {
+      "id": "xmrz2oiczd908f7",
+      "date": "2026-07-24",
+      "machine": "Presse A2 - Demande d'intervention",
+      "usine": "Usine Nord - Bizerte",
+      "type": "Curative",
+      "tech": "Mehdi T.",
+      "statut": "terminee",
+      "origine": "tache",
+      "detail": "Machine : Presse A2\nFuite hydraulique",
+      "rapport": {
+        "nom": "rapport.txt",
+        "fichier": "xmrz2oiczd908f7-rapport.txt",
+        "date": "2026-07-24",
+        "par": "Mehdi T."
+      },
+      "facturee": true,
+      "factureNum": "25434"
+    },
+    {
+      "id": "xmrz1mxjt02fe5a",
+      "date": "2026-07-24",
+      "machine": "Controle mensuel presse A2",
+      "usine": "Usine Nord - Bizerte",
+      "type": "Curative",
+      "tech": "Mehdi T.",
+      "statut": "terminee",
+      "origine": "tache",
+      "detail": "Verifier pression et temperature palier."
+    },
+    {
+      "id": "xmrz1imlm2ac503",
+      "date": "2026-07-24",
+      "machine": "Changer roulement axe 3",
+      "usine": "Usine Nord - Bizerte",
+      "type": "Curative",
+      "tech": "Mehdi T.",
+      "statut": "terminee",
+      "origine": "tache",
+      "detail": "Reference piece SKF-6208. Prevoir 2h."
+    },
+    {
+      "id": "xmrwfffpzfc5483",
+      "date": "2026-07-10",
+      "machine": "vccvx",
+      "usine": "Usine Nord - Bizerte",
+      "type": "Pr?ventive",
+      "tech": "Mehdi T.",
+      "statut": "planifiee",
+      "rapport": {
+        "nom": "rapport.txt",
+        "fichier": "xmrwfffpzfc5483-rapport.txt",
+        "date": "2026-07-23",
+        "par": "Mehdi T."
+      }
+    },
+    {
+      "id": "xmrwfdvxb3e849f",
+      "date": "2026-07-26",
+      "machine": "Compresseur C9",
+      "usine": "Usine Nord - Bizerte",
+      "type": "Curative",
+      "tech": "Mehdi T.",
+      "statut": "en_cours"
+    },
+    {
+      "id": "i1",
+      "machine": "Presse A2",
+      "type": "Curative",
+      "date": "2026-07-20",
+      "tech": "Mehdi T.",
+      "statut": "terminee",
+      "usine": "Usine Nord - Bizerte",
+      "rapport": {
+        "nom": "rapport-presse.txt",
+        "fichier": "i1-rapport-presse.txt",
+        "date": "2026-07-22",
+        "par": "Mehdi T."
+      },
+      "facturee": true,
+      "factureNum": "dsdfs"
+    },
+    {
+      "id": "i2",
+      "machine": "Four F3",
+      "type": "Audit",
+      "date": "2026-07-19",
+      "tech": "Rania H.",
+      "statut": "planifiee",
+      "usine": "Sud Textile - Sfax"
+    }
+  ],
+  "factures": [
+    {
+      "num": "dsdfs",
+      "usine": "Usine Nord — Bizerte",
+      "date": "2026-07-24",
+      "montant": "545665",
+      "statut": "payee",
+      "id": "xom61spd"
+    },
+    {
+      "id": "fac1",
+      "usine": "Usine Nord — Bizerte",
+      "montant": "1200",
+      "date": "2026-07-24",
+      "statut": "attente",
+      "num": "F-2026-001",
+      "fichier": {
+        "nom": "facture-F001.pdf",
+        "fichier": "fac1-facture-F001.pdf"
+      }
+    }
+  ],
+  "rdv": [
+    {
+      "id": "xmrz21ka1f950f3",
+      "date": "2026-07-31",
+      "heure": "09:00",
+      "titre": "Demande d'intervention",
+      "usine": "Usine Nord - Bizerte",
+      "tech": "Mehdi T."
+    },
+    {
+      "id": "xmrz0xdro248a15",
+      "date": "2026-07-30",
+      "heure": "09:00",
+      "titre": "Demande d'intervention",
+      "usine": "Usine Nord - Bizerte",
+      "tech": "Mehdi T."
+    },
+    {
+      "id": "r1",
+      "usine": "Usine Nord - Bizerte",
+      "heure": "09:00",
+      "detail": "Apporter cle dynamometrique. Contact sur place: M. Slama.",
+      "date": "2026-07-25",
+      "tech": "Mehdi T.",
+      "titre": "Maintenance presse A2"
+    },
+    {
+      "id": "r2",
+      "usine": "Sud Textile - Sfax",
+      "heure": "11:00",
+      "detail": "Acces par le portail nord.",
+      "date": "2026-07-26",
+      "tech": "Rania H.",
+      "titre": "Diagnostic four F3"
+    }
+  ],
+  "taches": [
+    {
+      "id": "xmrz2dmcye8c11a",
+      "t": "Presse A2 - Demande d'intervention",
+      "tech": "Mehdi T.",
+      "usine": "Usine Nord - Bizerte",
+      "prio": "haute",
+      "etat": "terminee",
+      "done": true,
+      "detail": "Machine : Presse A2\nFuite hydraulique",
+      "origine": "demande",
+      "converti": true
+    },
+    {
+      "id": "tk1",
+      "t": "Changer roulement axe 3",
+      "detail": "Reference piece SKF-6208. Prevoir 2h.",
+      "prio": "haute",
+      "tech": "Mehdi T.",
+      "done": true,
+      "usine": "Usine Nord - Bizerte",
+      "etat": "terminee",
+      "converti": true
+    },
+    {
+      "id": "tk2",
+      "t": "Controle mensuel presse A2",
+      "detail": "Verifier pression et temperature palier.",
+      "prio": "moyenne",
+      "tech": "Mehdi T.",
+      "done": true,
+      "usine": "Usine Nord - Bizerte",
+      "etat": "terminee",
+      "converti": true
+    },
+    {
+      "id": "tk3",
+      "t": "Rapport four F3",
+      "detail": "",
+      "prio": "basse",
+      "tech": "Rania H.",
+      "done": false
+    }
+  ],
+  "messages": [
+    {
+      "message": "Machine : Presse A2\nFuite hydraulique",
+      "lu": true,
+      "id": "m1",
+      "type": "intervention",
+      "nom": "Usine Nord",
+      "sujet": "Demande d'intervention",
+      "usine": "Usine Nord - Bizerte",
+      "date": "2026-07-24",
+      "contact": "Usine Nord - Bizerte",
+      "priorite": "haute",
+      "statut": "affecte",
+      "affecteA": "Mehdi T."
+    }
+  ],
+  "devis": [
+    {
+      "id": "x1wlsy15f9",
+      "num": "D-2026-003",
+      "date": "2026-07-24",
+      "client": "Usine Nord",
+      "objet": "Machine : Presse A2\nFuite hydraulique",
+      "montant": 0,
+      "statut": "nouveau"
+    },
+    {
+      "id": "x22vg20im",
+      "num": "D-2026-002",
+      "date": "2026-07-23",
+      "client": "Usine Nord",
+      "objet": "gvhufkuy\n",
+      "montant": 0,
+      "statut": "nouveau"
+    },
+    {
+      "id": "d1",
+      "usine": "Usine Nord - Bizerte",
+      "montant": 800,
+      "client": "Usine Nord",
+      "date": "2026-07-20",
+      "statut": "nouveau",
+      "num": "D-2026-001"
+    }
+  ]
+}

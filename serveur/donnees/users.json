@@ -1,0 +1,90 @@
+[
+  {
+    "email": "admin@obdtunisia.com",
+    "salt": "118c7b86bcb31e9d469dae36c07601a7",
+    "hash": "397f5e2d7d0147c936a264449743107c17f6b35e89a6246f6087d89e4bdd3d9a",
+    "nom": "Admin OBD",
+    "role": "admin",
+    "usine": null
+  },
+  {
+    "email": "sami@obdtunisia.com",
+    "salt": "447e48bfeeafece81a859d2b33b53390",
+    "hash": "6751dc305954685aa7174efc07c48fad1c2e426cc5140f6b8f879eec3750dbf5",
+    "nom": "Sami K.",
+    "role": "responsable",
+    "usine": null
+  },
+  {
+    "email": "rania@obdtunisia.com",
+    "salt": "7fd240e1176703e903bd57d86af468b4",
+    "hash": "544256cecb9cd743da17b19f5ecb0fc56b6a8428a858a8c529aeed83c58994a0",
+    "nom": "Rania H.",
+    "role": "technicien",
+    "usine": null
+  },
+  {
+    "email": "mehdi@obdtunisia.com",
+    "salt": "7dfc826fd136d290e34f99e8804431ac",
+    "hash": "866e812826ea3288e5da9c2eabb18aba2fa697aee0db85c485b57615c5b0c4ef",
+    "nom": "Mehdi T.",
+    "role": "technicien",
+    "usine": null
+  },
+  {
+    "email": "nord@client.com",
+    "salt": "bf9552d1bed5020f478620b9b1bd034d",
+    "hash": "0c3d666e28b7481de30e30cb9bece4ee69ad7d3a3789c8b5501527c5e8f59b01",
+    "nom": "Usine Nord",
+    "role": "client",
+    "usine": "Usine Nord — Bizerte"
+  },
+  {
+    "email": "sfax@client.com",
+    "salt": "e8bdb549a49fb4daefd7f9ac93ee0b45",
+    "hash": "89c4fda4b701a4293bc219da0b63ac8425b9eae81f6e0a7da9c87a57a7cd2e42",
+    "nom": "Sud Textile",
+    "role": "client",
+    "usine": "Sud Textile — Sfax"
+  },
+  {
+    "email": "tunis@client.com",
+    "salt": "daa5d70c2591072dff674acf036135b5",
+    "hash": "c3d85e689a29a7a30341e9c883fc85991a9d94355f2c091bd76c8190c41cc3d9",
+    "nom": "Agro Delta",
+    "role": "client",
+    "usine": "Agro Delta — Tunis"
+  },
+  {
+    "email": "gabes@client.com",
+    "salt": "b64f60574cb08d56b6ead7a66fa5a36c",
+    "hash": "e0f4bbbafaeaf447193150dbc9823e458b1834032dfd115b59faab3ad3b13ce8",
+    "nom": "Métal Plus",
+    "role": "client",
+    "usine": "Métal Plus — Gabès"
+  },
+  {
+    "email": "kairouan@client.com",
+    "salt": "622bf44667b276e3d05f7ac9dfcb7932",
+    "hash": "e3f352883a7ef7bbbcb70614f79636d0b1d8ad22fb550b7948874ddba2994569",
+    "nom": "Ciment Sud - Kairouan",
+    "role": "client",
+    "usine": "Ciment Sud - Kairouan"
+  },
+  {
+    "email": "karim@obdtunisia.com",
+    "salt": "b3e99574efef82ad366f4108f5510705",
+    "hash": "e46cfec8d31d144637e7bbed56d04d4f06d1f5e4a9b1f4dfbd39c0a992a0b23a",
+    "nom": "Karim B.",
+    "role": "technicien",
+    "usine": null
+  },
+  {
+    "email": "monastir@plasticmed.com",
+    "salt": "9ff5b4a9cceb42371db04c1dcf099953",
+    "hash": "5540a4197dfae2a9a648d0c2634319a9071abef5093bc4c53603b6d6cec50dd5",
+    "nom": "Plastic Med - Monastir",
+    "role": "client",
+    "usine": "Plastic Med - Monastir"
+  }
+]
